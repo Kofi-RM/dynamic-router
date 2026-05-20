@@ -1,0 +1,18 @@
+import { useAuthContext } from "./AuthContext";
+export default function LoginPage() {
+    const login = useAuthContext().login
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="bg-white p-8 rounded shadow text-center w-80">
+        <h1 className="text-2xl font-bold mb-6">Welcome</h1>
+
+        <button
+          onClick={() => login}
+          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+        >
+          Log In
+        </button>
+      </div>
+    </div>
+  );
+}
