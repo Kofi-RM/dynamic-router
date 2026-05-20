@@ -1,7 +1,9 @@
 import { useAuthContext } from "./AuthContext";
 import { NavBar } from "./NavBar";
+import { useNavigate } from "react-router-dom";
 export default function LoginPage() {
     const login = useAuthContext().login
+    const navigate = useNavigate()
   return (
   <>
   <NavBar/>
@@ -10,7 +12,10 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold mb-6">Welcome</h1>
 
         <button
-          onClick={() => login()}
+          onClick={() => {login()
+            navigate("/blog")
+          }
+          }
           className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
         >
           Log In

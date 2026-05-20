@@ -1,48 +1,29 @@
-import { useState } from "react";
-import { posts }from "./lib/posts";
-import type { postType } from "./lib/posts";
+import { useParams } from "react-router-dom";
+import { posts } from "./lib/posts";
 import { NavBar } from "./NavBar";
 
 export default function BlogPost() {
-  const [selectedPost, setSelectedPost] = useState<postType| null>(null);
+  const { slug } = useParams();
+console.log(slug)
+  const post = posts.find((p) => p.slug === slug);
+
+  if (!post) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <h1 className="text-2xl font-bold">Post not found</h1>
+      </div>
+    );
+  }
 
   return (
     <>
     <NavBar/>
-    <div className="min-h-screen bg-gray-100 flex">
-      {/* Sidebar */}
-      <div className="w-1/3 bg-white border-r p-4 overflow-y-auto">
-        <h1 className="text-xl font-bold mb-4">Blog Posts</h1>
-        <ul className="space-y-2">
-          {posts.map((post) => (
-            <li
-              key={post.id}
-              onClick={() => setSelectedPost(post)}
-              className="cursor-pointer p-2 rounded hover:bg-gray-100"
-            >
-              <p className="font-medium">{post.title}</p>
-              
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 p-8">
-        {selectedPost ? (
-          <div>
-            <h2 className="text-3xl font-bold mb-4">
-              {selectedPost.title}
-            </h2>
-            <p className="whitespace-pre-line text-gray-700 leading-relaxed">
-              {selectedPost.content}
-            </p>
-          </div>
-        ) : (
-          <div className="text-gray-500">
-            Select a post to read
-          </div>
-        )}
+    <div className="min-h-screen bg-gray-100 p-8">
+      <div className="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+        <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
+        <p className="text-gray-700 whitespace-pre-line">
+          {post.content}
+        </p>
       </div>
     </div>
     </>
