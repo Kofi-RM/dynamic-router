@@ -11,10 +11,12 @@ export function AuthProvider({
 const [isAuthenticated, setIsAuthenticated] = useState(false)
 const login = () => {
 setIsAuthenticated(true)
+console.log("in")
 }
 
 const logout = () => {
   setIsAuthenticated(false)
+  console.log("off")
 }
 
 return (

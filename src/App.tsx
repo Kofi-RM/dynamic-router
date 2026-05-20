@@ -2,7 +2,8 @@ import React from 'react';
 import { Routes, Route} from 'react-router-dom';
 import BlogPost from './BlogPost';
 import LoginPage from './LoginPage';
-const AdminPage = () => <h2>Admin Dashboard</h2>
+import { AdminPage } from './AdminPage';
+
 const NotFoundPage = () => <h2>404 - Page Not Found</h2>;
 
 function App() {

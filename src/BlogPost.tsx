@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { posts }from "./lib/posts";
 import type { postType } from "./lib/posts";
+import { NavBar } from "./NavBar";
 
 export default function BlogPost() {
   const [selectedPost, setSelectedPost] = useState<postType| null>(null);
 
   return (
+    <>
+    <NavBar/>
     <div className="min-h-screen bg-gray-100 flex">
       {/* Sidebar */}
       <div className="w-1/3 bg-white border-r p-4 overflow-y-auto">
@@ -42,5 +45,6 @@ export default function BlogPost() {
         )}
       </div>
     </div>
+    </>
   );
 }
